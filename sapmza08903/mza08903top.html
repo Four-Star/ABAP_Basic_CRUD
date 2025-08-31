@@ -1,0 +1,176 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http ://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http ://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="application/xhtml+xml; charset=KSC5601" />
+<title>MZA08903TOP</title>
+<style type="text/css">
+.code{ font-family :"Courier New", Courier, monospace; color :#000; font-size :14px; background-color :#F2F4F7 }
+  .codeComment {font-family :"Courier New", Courier, monospace; color :#0000F0; font-size :14px; background-color :#F2F4F7 }
+  .normalBold{ font-family :Arial, Helvetica, sans-serif; color :#000; font-size :12px; font-weight :800 }
+  .normalBoldLarge{ font-family :Arial, Helvetica, sans-serif; color :#000; font-size :16px; font-weight :800 }
+</style>
+<style type="text/css">
+  .normal{ font-family :Arial, Helvetica, sans-serif; color :#000; font-size :12px }
+  .footer{ font-family :Arial, Helvetica, sans-serif; color :#000; font-size :12px; text-align : center }
+  h2{ font-family :Arial, Helvetica, sans-serif; color :#000; font-size :16px; font-weight :800 }
+  h3{ font-family :Arial, Helvetica, sans-serif; color :#000; font-size :14px; font-weight :800 }
+  .outerTable{
+   background-color :#E0E7ED;
+   width :100%;
+   border-top-width : thin;
+   border-right-width : thin;
+   border-right-width : thin;
+   border-left-width : thin;
+   border-top-style : solid;
+   border-right-style : solid;
+   border-bottom-style : solid;
+   border-left-style : solid;
+  }
+  .innerTable{
+   background-color :#F2F4F7;
+   width :100%;
+   border-top-width : thin;
+   border-right-width : thin;
+   border-bottom-width : thin;
+   border-left-width : thin;
+   border-top-style : solid;
+   border-right-style : solid;
+   border-bottom-style : solid;
+   border-left-style : solid;
+  }
+</style>
+</head>
+<body>
+<table class="outerTable">
+  <tr class="normalBoldLarge">
+     <td><h2>Code listing for : MZA08903TOP</h2>
+<h3> Description : </h3></td>
+   </tr>
+  <tr>
+     <td>
+     <table class="innerTable">
+       <tr>
+          <td>
+   <div class="codeComment">
+*&---------------------------------------------------------------------*<br />
+*&&nbsp;Include&nbsp;MZA08903TOP&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Module&nbsp;Pool&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SAPMZA08903<br />
+*&<br />
+*&---------------------------------------------------------------------*<br />
+   </div>
+   <div class="code">
+PROGRAM sapmza08903.<br />
+<br />
+" 기본 변수<br />
+DATA : ok_code  TYPE sy-ucomm,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_subrc&nbsp;TYPE&nbsp;sy-subrc,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_dynnr&nbsp;TYPE&nbsp;sy-dynnr.<br />
+<br />
+DATA : gv_subscreen_flag TYPE i .<br />
+<br />
+DATA : gv_cnt TYPE i.<br />
+<br />
+" ALV용 변수<br />
+DATA : go_con TYPE REF TO cl_gui_custom_container,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;go_alv&nbsp;TYPE&nbsp;REF&nbsp;TO&nbsp;cl_gui_alv_grid.<br />
+<br />
+DATA : gs_layo TYPE lvc_s_layo .<br />
+<br />
+DATA : gs_sort TYPE lvc_s_sort,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_sort&nbsp;TYPE&nbsp;lvc_t_sort.<br />
+<br />
+DATA : gs_fcat TYPE lvc_s_fcat,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_fcat&nbsp;TYPE&nbsp;lvc_t_fcat.<br />
+<br />
+" 화면 변수 등<br />
+" SCREEN 100<br />
+" 조건<br />
+TABLES : zsa089001 .<br />
+<br />
+" 이름을 저장할 구조체 , 인터널 테이블<br />
+DATA : BEGIN OF gs_emp_name ,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pernr&nbsp;TYPE&nbsp;zsa089001-pernr,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;lname&nbsp;TYPE&nbsp;zsa089001-lname,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fname&nbsp;TYPE&nbsp;zsa089001-fname,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ename&nbsp;TYPE&nbsp;zsa089001-ename,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;END&nbsp;OF&nbsp;gs_emp_name&nbsp;,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_emp_name&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_emp_name.<br />
+<br />
+" ALV<br />
+TABLES : zsa089002 .<br />
+DATA : BEGIN OF gs_data ,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color&nbsp;&nbsp;TYPE&nbsp;char4,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;it_col&nbsp;TYPE&nbsp;lvc_t_scol.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;include&nbsp;structure&nbsp;<a&nbsp;href&nbsp;="zsa089002/dictionary-zsa089002.html">zsa089002</a>.<br />
+DATA : END OF gs_data ,<br />
+gt_data LIKE TABLE OF gs_data.<br />
+   </div>
+   <div class="codeComment">
+*DATA&nbsp;:&nbsp;gs_data&nbsp;TYPE&nbsp;zsa089002,<br />
+*&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_data&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_data.<br />
+<br />
+   </div>
+   <div class="code">
+" SCREEN 101<br />
+TABLES : zsa089004 .<br />
+DATA : gs_emp_info TYPE zsa089004,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_emp_info&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_emp_info.<br />
+<br />
+" SCREEN 102<br />
+TABLES : zsa089005 .<br />
+DATA : gs_dep_info TYPE zsa089005,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_dep_info&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_dep_info.<br />
+<br />
+" SCREEN 103<br />
+TABLES : zsa089006 .<br />
+DATA : gs_car_info TYPE zsa089006,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_car_info&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_car_info.<br />
+<br />
+" SCREEN 104<br />
+TABLES : zsa089007 .<br />
+DATA : gs_con_info TYPE zsa089007,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_con_info&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_con_info.<br />
+<br />
+" 데이터 베이스 관련 : ZTA08M02 -&gt; 구조체 ZSA089008<br />
+" 근데 데이터 베이스와 완전히 같은 것도 포함이 되어야함<br />
+TABLES : zsa089008 .<br />
+DATA : gs_table TYPE zta08m02,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gt_table&nbsp;LIKE&nbsp;TABLE&nbsp;OF&nbsp;gs_table.<br />
+<br />
+" 도메인 저장할 값<br />
+DATA : gt_domain TYPE TABLE OF dd07v,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_domain&nbsp;LIKE&nbsp;LINE&nbsp;OF&nbsp;gt_domain.<br />
+<br />
+" DATE 레인지 테이블<br />
+DATA : gr_begda TYPE RANGE OF zsa089008-begda,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_begda&nbsp;LIKE&nbsp;LINE&nbsp;OF&nbsp;gr_begda.<br />
+<br />
+" COMDM 레인지 테이블<br />
+DATA : gr_comdm TYPE RANGE OF zsa089008-comdm,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gs_comdm&nbsp;LIKE&nbsp;LINE&nbsp;OF&nbsp;gr_comdm.<br />
+<br />
+" MODIFY 에서 이전값을 저장할 것<br />
+DATA : gs_prev_data TYPE zsa089008,<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gv_tmp_pernr&nbsp;TYPE&nbsp;zsa089008-comdm.<br />
+<br />
+<br />
+" EVENT CLASS<br />
+CLASS lcl_handler DEFINITION.<br />
+&nbsp;&nbsp;PUBLIC&nbsp;SECTION.<br />
+&nbsp;&nbsp;&nbsp;&nbsp;METHODS&nbsp;:&nbsp;on_double_click&nbsp;FOR&nbsp;EVENT&nbsp;double_click&nbsp;OF&nbsp;cl_gui_alv_grid<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;IMPORTING&nbsp;e_column<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;e_row<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;es_row_no&nbsp;.<br />
+ENDCLASS.<br />
+DATA : go_handler TYPE REF TO lcl_handler .<br />
+            </div>
+          </td>
+        </tr>
+      </table>
+      </td>
+      </tr>
+   <tr>
+<td class="footer">Extracted by Mass Download version 1.5.5 - E.G.Mellodew. 1998-2025. Sap Release 750</td>
+   </tr>
+</table>
+</body>
+</html>
